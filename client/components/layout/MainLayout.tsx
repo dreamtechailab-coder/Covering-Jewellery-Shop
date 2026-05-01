@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -27,6 +28,8 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                 <main className="flex-1 p-4 md:p-8 w-full max-w-7xl mx-auto">
                     {children}
                 </main>
+
+                <Footer />
 
                 {/* 4. Mobile Floating Menu Button (from your wireframe) */}
                 <button

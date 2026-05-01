@@ -20,17 +20,17 @@ export default function AboutOwner() {
                     <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100 flex flex-col justify-center hover:shadow-md transition-all duration-300 relative overflow-hidden group">
                         {/* Decorative Accent */}
                         <div className="absolute top-0 right-0 w-24 h-24 bg-[#FAF7F2] rounded-full -mr-12 -mt-12 opacity-40"></div>
-                        
+
                         <div className="relative z-10">
                             <h3 className="text-xl md:text-2xl font-bold text-[#0B1120] mb-4 tracking-tight border-l-4 border-[#CCAC55] pl-4">
                                 J Mohammed Noorul Ameen
                             </h3>
-                            
+
                             <div className="space-y-4">
                                 <p className="text-gray-600 text-[13px] md:text-base leading-relaxed font-light">
                                     Welcome to <span className="text-[#CCAC55] font-semibold">MA Covering Jewelry Shop</span>. Our journey is rooted in a deep-seated passion for the art of jewellery making. We believe that elegance should be accessible to everyone.
                                 </p>
-                                
+
                                 <p className="text-gray-600 text-[13px] md:text-base leading-relaxed font-light">
                                     Our shop owner personally selects each design, ensuring it meets our rigorous standards for craftsmanship. We bring you jewelry that reflects your unique style and heritage.
                                 </p>
