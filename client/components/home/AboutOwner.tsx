@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function AboutOwner() {
     return (
-        <section className="py-4">
+        <section>
             <div className="flex flex-col md:flex-row items-center justify-center gap-10 max-w-7xl mx-auto px-4 md:px-0">
                 {/* Left Side: Owner Image (Independent Size) */}
                 <div className="w-full md:w-[40%] flex justify-center">

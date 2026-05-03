@@ -112,6 +112,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                             src={productImages[activeImageIndex]}
                             alt={product.name}
                             fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
                             className="object-cover transition-all duration-700 hover:scale-[1.04]"
                             priority
                         />
@@ -136,7 +137,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                                         : "border-gray-200 opacity-50 hover:opacity-85 hover:border-[#CCAC55]/40 hover:scale-105"
                                         }`}
                                 >
-                                    <Image src={img} alt={`View ${idx + 1}`} fill className="object-cover" />
+                                    <Image src={img} alt={`View ${idx + 1}`} fill sizes="62px" className="object-cover" />
                                 </button>
                             ))}
                         </div>
@@ -295,6 +296,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                         src={productImages[activeImageIndex]}
                         alt={product.name}
                         fill
+                        sizes="100vw"
                         className="object-cover transition-all duration-700"
                         priority
                     />
@@ -318,7 +320,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                                     : "border-gray-200 opacity-45 hover:opacity-80"
                                     }`}
                             >
-                                <Image src={img} alt={`View ${idx + 1}`} fill className="object-cover" />
+                                <Image src={img} alt={`View ${idx + 1}`} fill sizes="56px" className="object-cover" />
                             </button>
                         ))}
                     </div>
