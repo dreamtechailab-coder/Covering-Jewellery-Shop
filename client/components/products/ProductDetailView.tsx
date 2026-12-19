@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Product } from "./ProductCard";
+import { useStore } from "../providers/StoreContext";
 
 const TrustBadges = () => (
     <div className="flex items-start justify-between gap-1 sm:gap-4 mb-9 w-full max-w-[420px] mx-auto mt-2">
@@ -62,6 +63,7 @@ interface ProductDetailViewProps {
 }
 
 export default function ProductDetailView({ product, onBack }: ProductDetailViewProps) {
+    const { addToCart } = useStore();
     const [selectedSize, setSelectedSize] = useState("L");
     const [activeImageIndex, setActiveImageIndex] = useState(0);
     const [qty, setQty] = useState<number | null>(null);
@@ -214,7 +216,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
 
                         {/* Add to Cart + Qty */}
                         <div className="flex items-center gap-3 mb-10">
-                            <button className="flex-1 h-[56px] px-8 bg-[#CCAC55] hover:bg-[#b89840] text-[#0B1120] rounded-2xl flex items-center justify-center gap-2.5 font-black uppercase tracking-[0.18em] text-[13px] transition-all shadow-[0_8px_28px_rgba(204,172,85,0.35)] hover:shadow-[0_12px_36px_rgba(204,172,85,0.45)] active:scale-[0.98]">
+                            <button onClick={() => addToCart(product.id, qty ?? 1)} className="flex-1 h-[56px] px-8 bg-[#CCAC55] hover:bg-[#b89840] text-[#0B1120] rounded-2xl flex items-center justify-center gap-2.5 font-black uppercase tracking-[0.18em] text-[13px] transition-all shadow-[0_8px_28px_rgba(204,172,85,0.35)] hover:shadow-[0_12px_36px_rgba(204,172,85,0.45)] active:scale-[0.98]">
                                 <svg className="w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                                 </svg>
@@ -384,7 +386,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
 
                     {/* Add to Cart + Qty */}
                     <div className="flex items-center gap-3 mb-8">
-                        <button className="flex-1 h-[52px] px-6 bg-[#CCAC55] text-[#0B1120] rounded-2xl flex items-center justify-center gap-2 font-black uppercase tracking-[0.16em] text-[12px] transition-all active:scale-[0.98] cursor-pointer">
+                        <button onClick={() => addToCart(product.id, qty ?? 1)} className="flex-1 h-[52px] px-6 bg-[#CCAC55] text-[#0B1120] rounded-2xl flex items-center justify-center gap-2 font-black uppercase tracking-[0.16em] text-[12px] transition-all active:scale-[0.98] cursor-pointer">
                             <svg className="w-[17px] h-[17px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>

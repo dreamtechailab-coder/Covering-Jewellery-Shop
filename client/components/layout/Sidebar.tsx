@@ -1,134 +1,117 @@
+"use client";
+
 import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import AdminLogin from "./AdminLogin";
+import { useStore } from "../providers/StoreContext";
 
 interface SidebarProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-const categories = [
-    {
-        name: "Necklaces",
-        items: ["Gold Necklaces", "Diamond Necklaces", "Antique Necklaces"]
-    },
-    {
-        name: "Chains",
-        items: ["Men's Chains", "Ladies Chains", "Daily Wear Chains"]
-    },
-    {
-        name: "Pendants",
-        items: ["Lockets", "Religious Pendants", "Fashion Pendants"]
-    },
-    {
-        name: "Bangles",
-        items: ["American Diamond", "Kundan Bangles", "Polki Stone Bangles"]
-    },
-    {
-        name: "Rings",
-        items: ["Engagement Rings", "Wedding Bands", "Casual Rings"]
-    }
+// Sub-collections shown when a category is expanded. Products carry a matching
+// `subcategory` field, so each entry filters the grid.
+export const COLLECTIONS: { name: string; items: string[] }[] = [
+    { name: "Necklaces", items: ["Choker Sets", "Haram", "Short Necklaces"] },
+    { name: "Chains", items: ["Daily Wear Chains", "Ladies Chains", "Men's Chains"] },
+    { name: "Pendants", items: ["Lockets", "Religious Pendants", "Fashion Pendants"] },
+    { name: "Bangles", items: ["American Diamond", "Kundan Bangles", "Antique Bangles"] },
+    { name: "Rings", items: ["Engagement Rings", "Wedding Bands", "Casual Rings"] },
+    { name: "Bridal Sets", items: ["Temple Sets", "Kundan Sets", "Bridal Combos"] },
+    { name: "Earrings", items: ["Jhumkas", "Studs", "Chandbalis"] },
 ];
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
-     const [activeCategories, setActiveCategories] = useState<string[]>([]);
-    const toggleCategory = (name: string) => {
-        setActiveCategories((prev) =>
-            prev.includes(name)
-                ? prev.filter((item) => item !== name) // remove (close)
-                : [...prev, name] // add (open)
-        );
+    const { category, setCategory, subcategory, setSubcategory } = useStore();
+    const [expanded, setExpanded] = useState<string | null>(null);
+
+    const toggle = (name: string) => setExpanded((cur) => (cur === name ? null : name));
+
+    const choose = (name: string, sub: string | null) => {
+        setCategory(name);
+        setSubcategory(sub);
+        onClose();
+        document.getElementById("offers")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     return (
         <aside
-            className={`fixed inset-y-0 left-0 z-50 w-70 bg-[#0B1120] text-white shadow-2xl transform transition-transform duration-300 ease-in-out flex flex-col
-        ${isOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
+            className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0D182E] flex flex-col transform transition-transform duration-300 ease-in-out
+                md:sticky md:left-auto md:bottom-auto md:top-[72px] md:h-[calc(100vh-72px)] md:w-60 md:shrink-0 md:z-10 md:translate-x-0
+                ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
         >
-            {/* Top Section: Logo & Mobile Close Button */}
-            <div className="p-5 flex items-center justify-between border-b border-gray-800 relative">
-                <Link href="/" className="flex items-center gap-4 w-full">
-                    <div className="bg-black p-2 rounded-lg border transition-transform group-hover:scale-110 shadow-md shrink-0 border-gray-800">
-                        <Image
-                            src="/assets/logo.jpeg"
-                            alt="MA Covering Logo"
-                            width={50}
-                            height={50}
-                            className="object-contain"
-                            priority
-                        />
-                    </div>
-                    <div className="flex flex-col">
-                        <h1 className="text-[1.4rem] font-serif text-[#E1B15B] uppercase tracking-[0.05em] font-medium leading-tight whitespace-nowrap">
-                            Covering
-                        </h1>
-                        <span className="text-[0.6rem] uppercase tracking-[0.25em] text-[#868F9A] font-semibold mt-0.5 whitespace-nowrap">
-                            Jewellery Shop
-                        </span>
-                    </div>
-                </Link>
+            {/* Mobile close */}
+            <div className="md:hidden flex justify-end p-3">
                 <button
-                    className="md:hidden absolute top-2 right-2 w-6 h-6 flex items-center justify-center bg-black border border-gray-800 rounded-full text-white hover:text-[#E1B15B] transition-colors cursor-pointer"
                     onClick={onClose}
-                    aria-label="Close sidebar"
+                    aria-label="Close menu"
+                    className="w-9 h-9 flex items-center justify-center rounded-full text-[#F8F6F0] hover:text-[#E0BA63] cursor-pointer"
                 >
-                    <span className="text-[14px]">✕</span>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
                 </button>
             </div>
 
-            {/* Middle Section: Navigation Links */}
-            <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-1">
-                <div className="text-xs uppercase text-[#868F9A] font-semibold tracking-wider mb-4 px-2">
-                    Categories
-                </div>
+            <nav className="flex-1 overflow-y-auto px-6 pt-2 md:pt-9 pb-8">
+                <h2 className="text-[#E0BA63] text-lg font-semibold uppercase tracking-wide">Collections</h2>
+                <div className="w-10 h-[2px] bg-[#E0BA63] mt-2 mb-6 rounded-full" />
 
-                {categories.map((category) => (
-                    <div key={category.name} className="border-b border-gray-800/50 last:border-0">
-                        <button
-                            onClick={() => toggleCategory(category.name)}
-                            className={`w-full flex items-center justify-between px-3 py-3.5 text-sm transition-all duration-300 rounded-lg group ${
-                                activeCategories.includes(category.name)
-                                    ? "bg-[#E1B15B]/10 text-[#E1B15B] font-semibold"
-                                    : "text-gray-300 hover:text-white hover:bg-white/5"
-                            }`}
-                        >
-                            <span>{category.name}</span>
-                            <span className={`transition-transform duration-300 ${activeCategories.includes(category.name) ? 'rotate-90 text-[#E1B15B]' : 'text-gray-500'}`}>
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                </svg>
-                            </span>
-                        </button>
+                <ul>
+                    {COLLECTIONS.map(({ name, items }) => {
+                        const open = expanded === name;
+                        const highlighted = open || category === name;
+                        const panelId = `collection-${name.replace(/\s+/g, "-").toLowerCase()}`;
+                        return (
+                            <li key={name} className="border-b border-white/[0.08]">
+                                <button
+                                    onClick={() => toggle(name)}
+                                    aria-expanded={open}
+                                    aria-controls={panelId}
+                                    className={`group w-full flex items-center justify-between py-[18px] text-[15px] transition-colors duration-200 cursor-pointer
+                                        ${highlighted ? "text-[#E0BA63] font-semibold" : "text-[#F8F6F0] hover:text-[#E0BA63]"}`}
+                                >
+                                    <span>{name}</span>
+                                    <svg
+                                        className={`w-[18px] h-[18px] transition-transform duration-200 ease-in-out ${open ? "rotate-90" : ""} ${highlighted ? "text-[#E0BA63]" : "text-[#F8F6F0]/70 group-hover:text-[#E0BA63]"}`}
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth={1.8}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </button>
 
-                        <div
-                            className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                                activeCategories.includes(category.name) ? "max-h-40 opacity-100 mt-1" : "max-h-0 opacity-0"
-                            }`}
-                        >
-                            <ul className="pl-8 pb-3 space-y-2.5">
-                                {category.items.map((item) => (
-                                    <li key={item}>
-                                        <Link
-                                            href={`/category/${category.name.toLowerCase()}/${item.toLowerCase().replace(/\s+/g, '-')}`}
-                                            className="text-[13px] text-gray-400 hover:text-[#E1B15B] transition-colors flex items-center gap-2 group-hover:translate-x-1 duration-200"
-                                        >
-                                            <span className="w-1 h-1 bg-gray-600 rounded-full"></span>
-                                            {item}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                ))}
+                                {/* Smooth height animation via grid-rows 0fr -> 1fr */}
+                                <div
+                                    id={panelId}
+                                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                                >
+                                    <ul className="overflow-hidden" inert={!open}>
+                                        {[null, ...items].map((item) => {
+                                            const active = category === name && subcategory === item;
+                                            return (
+                                                <li key={item ?? "all"}>
+                                                    <button
+                                                        onClick={() => choose(name, item)}
+                                                        className={`w-full text-left pl-4 pr-2 py-2.5 text-[13.5px] border-l border-white/10 transition-colors cursor-pointer
+                                                            ${active ? "text-[#E0BA63] font-semibold border-[#E0BA63]" : "text-[#F8F6F0]/75 hover:text-[#E0BA63]"}`}
+                                                    >
+                                                        {item ?? `All ${name}`}
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                        <li aria-hidden className="h-3" />
+                                    </ul>
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
             </nav>
-
-            {/* Bottom Section: Admin Button */}
-            <div className="p-4 border-t border-gray-800">
-                <AdminLogin />
-            </div>
         </aside>
     );
 }
-
