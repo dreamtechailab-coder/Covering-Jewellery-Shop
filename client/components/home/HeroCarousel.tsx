@@ -262,7 +262,7 @@ export default function HeroCarousel({ onShop }: { onShop: (category: string) =>
                             setAnimate(true);
                             setIndex(i);
                         }}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        className={`relative before:absolute before:-inset-2.5 h-2 rounded-full transition-all duration-300 cursor-pointer ${
                             i === active ? "w-7 bg-[#C59B38]" : "w-2 bg-[#E4D9BF] hover:bg-[#d6c79f]"
                         }`}
                     />

@@ -41,40 +41,44 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     return (
         <AdminContext.Provider value={ctx}>
             <div className="min-h-screen bg-[#FAF8F3] text-[#0D182E]">
-                <header className="sticky top-0 z-30 h-[68px] px-4 md:px-6 flex items-center justify-between border-b border-[#C59B38]/70 text-white" style={{ background: "linear-gradient(90deg, #0E1C36 0%, #1E365C 100%)" }}>
+                <header className="sticky top-0 z-30 h-[72px] px-4 md:px-8 flex items-center justify-between border-b border-[#E0BA63]/20 text-white" style={{ background: "linear-gradient(90deg, #0E1C36 0%, #1E365C 100%)" }}>
                     <div className="flex items-center gap-3">
                         <button onClick={() => setOpen(true)} aria-label="Open menu" className="md:hidden p-1 cursor-pointer">
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
                         </button>
-                        <Image src="/zaynora-logo.png" alt="ZAYNORA" width={1500} height={369} unoptimized priority className="h-11 w-auto object-contain" />
-                        <span className="px-2 py-0.5 rounded-md border border-[#E0BA63] text-[#E0BA63] text-[11px] font-bold tracking-[0.18em]">ADMIN</span>
+                        <Image src="/zaynora-logo.png" alt="ZAYNORA" width={1500} height={369} unoptimized priority className="h-[46px] w-auto object-contain" />
                     </div>
                     <div className="flex items-center gap-4">
-                        <span className="hidden sm:inline text-sm text-[#CBD5E1]">Signed in as <b className="text-white">{admin?.username}</b></span>
-                        <button onClick={logout} className="h-9 px-4 rounded-lg border border-[#E0BA63] text-[#E0BA63] text-sm font-medium hover:bg-[#E0BA63] hover:text-[#0D182E] transition-colors cursor-pointer">Logout</button>
+                        <span className="hidden sm:flex items-center gap-3 text-sm text-[#E2E8F0]">
+                            <span aria-hidden className="w-9 h-9 rounded-full bg-[#E0BA63]/15 border border-[#E0BA63]/40 text-[#E8C872] font-semibold flex items-center justify-center uppercase">{admin?.username?.[0] ?? "A"}</span>
+                            <span>Signed in as <b className="text-white">{admin?.username}</b></span>
+                        </span>
+                        <button onClick={logout} className="px-[18px] py-2 rounded-[10px] border border-[#E0BA63] text-[#E0BA63] text-sm font-medium hover:bg-[#E0BA63] hover:text-[#0D182E] transition-colors cursor-pointer">Logout</button>
                     </div>
                 </header>
 
                 <div className="flex">
                     {open && <div className="fixed inset-0 z-40 bg-[#0D182E]/60 md:hidden" onClick={() => setOpen(false)} />}
-                    <aside className={`fixed md:sticky top-0 md:top-[68px] z-50 md:z-10 left-0 h-screen md:h-[calc(100vh-68px)] w-60 shrink-0 bg-[#0D182E] flex flex-col transition-transform ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
-                        <nav className="flex-1 py-5 px-3 space-y-1 overflow-y-auto">
+                    <aside className={`fixed md:sticky top-0 md:top-[72px] z-50 md:z-10 left-0 h-screen md:h-[calc(100vh-72px)] w-[260px] shrink-0 bg-[#0D182E] border-r border-[#E0BA63]/[0.12] flex flex-col transition-transform ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
+                        <nav className="flex-1 py-6 px-4 space-y-1 overflow-y-auto">
+                            <p className="px-4 pb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A67C22]">Management</p>
                             {NAV.map((n) => {
                                 const active = pathname === n.href;
                                 return (
                                     <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined}
-                                        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${active ? "bg-[#E0BA63]/15 text-[#E0BA63] border-l-2 border-[#E0BA63]" : "text-[#CBD5E1] hover:bg-white/5 hover:text-[#E0BA63] border-l-2 border-transparent"}`}>
-                                        <svg className="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d={n.icon} /></svg>
+                                        className={`flex items-center gap-3 px-4 py-3 rounded-[10px] text-[15px] font-medium transition-colors border-l-[3px] ${active ? "bg-[#E0BA63]/[0.14] text-[#E8C872] border-[#E0BA63]" : "text-[#CBD5E1] hover:bg-white/5 hover:text-[#E0BA63] border-transparent"}`}>
+                                        <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d={n.icon} /></svg>
                                         {n.label}
                                     </Link>
                                 );
                             })}
                         </nav>
-                        <Link href="/" className="m-3 px-3 py-2.5 rounded-lg border border-[#E0BA63]/40 text-sm text-[#E0BA63] hover:bg-[#E0BA63] hover:text-[#0D182E] transition-colors text-center">
-                            View Storefront (/)
+                        <Link href="/" className="m-4 px-4 py-3 rounded-[10px] border border-[#E0BA63]/40 text-sm font-medium text-[#E0BA63] hover:bg-[#E0BA63] hover:text-[#0D182E] transition-colors flex items-center justify-center gap-2">
+                            View Storefront
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" /></svg>
                         </Link>
                     </aside>
-                    <main className="flex-1 min-w-0 p-4 md:p-8 max-w-[1400px]">{children}</main>
+                    <main className="flex-1 min-w-0 w-full max-w-full p-4 md:px-9 md:py-7">{children}</main>
                 </div>
             </div>
         </AdminContext.Provider>

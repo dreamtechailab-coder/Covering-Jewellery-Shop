@@ -5,6 +5,8 @@ import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CartDrawer from "../cart/CartDrawer";
+import BottomNav from "./BottomNav";
+import PwaProvider from "../pwa/PwaProvider";
 import { usePathname } from "next/navigation";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -12,10 +14,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     const pathname = usePathname();
 
     // The admin area has its own full-page layout
-    if (pathname?.startsWith("/admin")) return <>{children}</>;
+    if (pathname?.startsWith("/admin")) return <><PwaProvider />{children}</>;
 
     return (
-        <div className="min-h-screen bg-[#FAF8F3] text-[#0D182E]">
+        <div className="min-h-screen bg-[#FAF8F3] text-[#0D182E] pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
             <Navbar onMenuClick={() => setIsSidebarOpen(true)} />
 
             <div className="flex">
@@ -35,6 +37,8 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                 </div>
             </div>
             <CartDrawer />
+            <BottomNav menuOpen={isSidebarOpen} onMenu={() => setIsSidebarOpen(true)} />
+            <PwaProvider />
         </div>
     );
 }

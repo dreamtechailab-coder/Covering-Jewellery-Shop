@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useStore } from "../providers/StoreContext";
 import { api, ApiError, type Order } from "@/lib/api";
+import { useOnline } from "@/lib/useOnline";
 
 type View = "cart" | "checkout" | "done";
 
@@ -14,6 +15,7 @@ const inputCls = "w-full h-11 px-3 rounded-lg border border-[#E5DDC8] bg-white t
 
 export default function CartDrawer() {
     const { cart, cartOpen, closeCart, setCartQty, removeFromCart, resetCart, cartError, clearCartError } = useStore();
+    const online = useOnline();
     const [view, setView] = useState<View>("cart");
     const [form, setForm] = useState(emptyForm);
     const [submitting, setSubmitting] = useState(false);
@@ -64,6 +66,7 @@ export default function CartDrawer() {
         ev.preventDefault();
         if (!cart || submitting) return;
         setError(null);
+        if (!navigator.onLine) { setError("You're offline. Please reconnect to the internet to place your order."); return; }
         if (!validate()) return;
         setSubmitting(true);
         try {
@@ -132,9 +135,9 @@ export default function CartDrawer() {
                                         {!line.available && <p className="text-xs text-red-600">Not enough stock — reduce quantity</p>}
                                         <div className="mt-2 flex items-center gap-3">
                                             <div className="flex items-center border border-[#E5DDC8] rounded-lg">
-                                                <button className="w-8 h-8 cursor-pointer" aria-label="Decrease" onClick={() => setCartQty(line.productId, line.quantity - 1)}>−</button>
+                                                <button className="w-10 h-10 cursor-pointer" aria-label="Decrease" onClick={() => setCartQty(line.productId, line.quantity - 1)}>−</button>
                                                 <span className="w-8 text-center text-sm">{line.quantity}</span>
-                                                <button className="w-8 h-8 cursor-pointer" aria-label="Increase" onClick={() => setCartQty(line.productId, line.quantity + 1)}>+</button>
+                                                <button className="w-10 h-10 cursor-pointer" aria-label="Increase" onClick={() => setCartQty(line.productId, line.quantity + 1)}>+</button>
                                             </div>
                                             <button onClick={() => removeFromCart(line.productId)} className="text-xs text-red-600 hover:underline cursor-pointer">Remove</button>
                                         </div>
@@ -144,7 +147,7 @@ export default function CartDrawer() {
                             ))}
                         </div>
                         {items.length > 0 && cart && (
-                            <footer className="p-5 border-t border-[#EFE9DA] bg-white space-y-2 shrink-0">
+                            <footer className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#EFE9DA] bg-white space-y-2 shrink-0">
                                 <Row label="Subtotal" value={inr(cart.subtotal)} />
                                 <Row label="Delivery" value={cart.deliveryCharge === 0 ? "Free" : inr(cart.deliveryCharge)} />
                                 {cart.deliveryCharge > 0 && <p className="text-xs text-[#0D182E]/50">Free delivery on orders above {inr(cart.freeDeliveryAbove)}</p>}
@@ -186,10 +189,10 @@ export default function CartDrawer() {
                             <p className="text-xs text-[#0D182E]/60">Payment: Cash on Delivery</p>
                             {error && <p className="text-sm rounded-lg bg-red-50 text-red-700 px-3 py-2">{error}</p>}
                         </div>
-                        <footer className="p-5 border-t border-[#EFE9DA] bg-white space-y-2 shrink-0">
+                        <footer className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#EFE9DA] bg-white space-y-2 shrink-0">
                             <Row label="Total" value={inr(cart.total)} bold />
-                            <button type="submit" disabled={submitting} className="w-full h-12 rounded-xl bg-[#CCAC55] hover:bg-[#b89840] disabled:opacity-60 text-[#0B1120] font-black uppercase tracking-[0.15em] text-[13px] cursor-pointer">
-                                {submitting ? "Placing order…" : "Place Order"}
+                            <button type="submit" disabled={submitting || !online} className="w-full h-12 rounded-xl bg-[#CCAC55] hover:bg-[#b89840] disabled:opacity-60 text-[#0B1120] font-black uppercase tracking-[0.15em] text-[13px] cursor-pointer">
+                                {submitting ? "Placing order…" : !online ? "Offline — reconnect to order" : "Place Order"}
                             </button>
                         </footer>
                     </form>

@@ -55,7 +55,7 @@ export default function Home() {
     <>
       {/* Fixed overlay below the navbar and beside the sidebar */}
       {selectedProduct && (
-        <div className="fixed top-[128px] md:top-[72px] left-0 md:left-60 right-0 bottom-0 z-20 bg-white">
+        <div className="fixed top-[128px] md:top-[72px] left-0 md:left-60 right-0 bottom-[calc(56px+env(safe-area-inset-bottom))] md:bottom-0 z-20 bg-white">
           <ProductDetailView product={selectedProduct} onBack={() => setSelected(null)} />
         </div>
       )}

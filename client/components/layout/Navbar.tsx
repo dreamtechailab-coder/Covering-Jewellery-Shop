@@ -50,7 +50,7 @@ export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
             className="sticky top-0 z-30 border-b border-[#C59B38]/70 shadow-[0_6px_24px_rgba(13,24,46,0.25)]"
             style={{ background: "linear-gradient(90deg, #0E1C36 0%, #1E365C 100%)" }}
         >
-            <div className="h-[72px] flex items-center gap-3 md:gap-8 pl-3 pr-4 md:pr-8">
+            <div className="h-[72px] flex items-center gap-2 min-[400px]:gap-3 md:gap-8 pl-3 pr-4 md:pr-8">
                 {/* Mobile menu button */}
                 <button
                     onClick={onMenuClick}
@@ -70,7 +70,7 @@ export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                         setCategory(null);
                         setSearch("");
                     }}
-                    className="block shrink-0 h-10 md:h-14 aspect-[1500/369]"
+                    className="block shrink-0 h-8 min-[360px]:h-9 min-[400px]:h-10 md:h-14 aspect-[1500/369]"
                 >
                     <Image
                         src="/zaynora-logo.png"
@@ -91,7 +91,7 @@ export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-4 md:gap-6 ml-auto md:ml-0 text-white">
+                <div className="flex items-center gap-3 min-[400px]:gap-4 md:gap-6 ml-auto md:ml-0 text-white">
                     <button aria-label="Wishlist" className="relative hover:text-[#E0BA63] transition-colors cursor-pointer">
                         <svg {...iconProps}>
                             <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.9 3.6 4.8 6.8 4.8c2 0 3.7 1.1 5.2 3 1.5-1.9 3.2-3 5.2-3 3.2 0 5.1 3.1 4 6.3-1.7 4.8-9.2 9.4-9.2 9.4z" />
