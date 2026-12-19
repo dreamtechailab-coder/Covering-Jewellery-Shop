@@ -159,7 +159,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                         </p>
 
                         {/* Title */}
-                        <h1 className="text-[2.6rem] leading-[1.12] font-serif font-medium text-[#0B1120] mb-3">
+                        <h1 className="text-[2.6rem] leading-[1.2] tracking-[-0.02em] font-semibold text-[#0B1120] mb-3">
                             {product.name}
                         </h1>
 
@@ -334,7 +334,7 @@ export default function ProductDetailView({ product, onBack }: ProductDetailView
                     <p className="text-[10px] font-extrabold text-[#CCAC55] uppercase tracking-[0.3em] mb-2">
                         {product.category}
                     </p>
-                    <h1 className="text-[1.8rem] leading-[1.2] font-serif font-medium text-[#0B1120] mb-2">
+                    <h1 className="text-[1.8rem] leading-[1.2] tracking-[-0.02em] font-semibold text-[#0B1120] mb-2">
                         {product.name}
                     </h1>
                     {product.subtitle && (

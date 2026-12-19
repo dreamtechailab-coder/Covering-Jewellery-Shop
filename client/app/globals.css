@@ -18,7 +18,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
@@ -36,3 +36,21 @@ body {
 *::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+/* Login modal entrance */
+@keyframes zay-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes zay-pop { from { opacity: 0; transform: scale(0.95) } to { opacity: 1; transform: scale(1) } }
+.zay-backdrop { animation: zay-fade 0.2s ease-out }
+.zay-dialog { animation: zay-pop 0.2s ease-out }
+
+/* Login modal: keep browser autofill on-theme */
+.zay-input:-webkit-autofill,
+.zay-input:-webkit-autofill:hover,
+.zay-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px #1a2e52 inset;
+  transition: background-color 9999s ease-out 0s;
+}
+.zay-login-btn { transition: transform 0.2s, box-shadow 0.2s, filter 0.2s }
+.zay-login-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(224, 186, 99, 0.35) }

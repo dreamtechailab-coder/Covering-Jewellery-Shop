@@ -4,9 +4,15 @@ import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import CartDrawer from "../cart/CartDrawer";
+import { usePathname } from "next/navigation";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const pathname = usePathname();
+
+    // The admin area has its own full-page layout
+    if (pathname?.startsWith("/admin")) return <>{children}</>;
 
     return (
         <div className="min-h-screen bg-[#FAF8F3] text-[#0D182E]">
@@ -28,6 +34,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                     <Footer />
                 </div>
             </div>
+            <CartDrawer />
         </div>
     );
 }

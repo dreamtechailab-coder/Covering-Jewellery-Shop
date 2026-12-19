@@ -1,112 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
+import { DUMMY_PRODUCTS } from "@/data/dummyProducts";
 import ProductCard, { Product } from "@/components/products/ProductCard";
 import ProductDetailView from "@/components/products/ProductDetailView";
 
-const products: Product[] = [
-  {
-    id: "1",
-    name: "American Diamond Ony",
-    category: "Bangles",
-    subcategory: "American Diamond",
-    price: 900,
-    originalPrice: 1000,
-    discount: "9%",
-    image: "/assets/img1 (1).jpg",
-    images: ["/assets/img1 (1).jpg", "/assets/img1 (2).jpg", "/assets/img1 (3).jpg", "/assets/img1 (4).jpg"],
-    description: "One gram gold covering wedding combo bangles crafted with American Diamond stones. Perfect for bridal and traditional occasions.",
-    subtitle: "One Gram Gold Covering - Wedding Combo",
-    details: {
-      color: "Gold",
-      stone: "American Diamond",
-      type: "Wedding Combo",
-      coating: "One Gram Gold"
-    }
-  },
-  {
-    id: "2",
-    name: "Small Gold Chain",
-    category: "Chains",
-    subcategory: "Daily Wear Chains",
-    price: 200,
-    originalPrice: 210,
-    discount: "3%",
-    image: "/assets/img1 (2).jpg",
-    images: ["/assets/img1 (2).jpg", "/assets/img1 (1).jpg", "/assets/img1 (3).jpg"],
-    description: "Elegant small gold chain for daily wear. High-quality polish ensures long-lasting shine.",
-    subtitle: "Daily Wear Collection",
-    details: {
-      color: "Gold",
-      material: "Premium Alloy",
-      type: "Daily Wear",
-      coating: "High Polish"
-    }
-  },
-  {
-    id: "3",
-    name: "Large Necklace Set",
-    category: "Necklaces",
-    subcategory: "Short Necklaces",
-    price: 350,
-    originalPrice: 380,
-    discount: "5%",
-    image: "/assets/img1 (3).jpg",
-    images: ["/assets/img1 (3).jpg", "/assets/img1 (4).jpg", "/assets/img1 (5).jpg"],
-    description: "Stunning large necklace set for grand events. Traditional design with a modern touch.",
-    subtitle: "Festive Collection",
-    details: {
-      color: "Gold",
-      stone: "Semi-Precious",
-      type: "Festive Wear",
-      coating: "Matt Finish"
-    }
-  },
-  {
-    id: "4",
-    name: "Classic Bangle Pair",
-    category: "Bangles",
-    subcategory: "Antique Bangles",
-    price: 450,
-    originalPrice: 500,
-    discount: "10%",
-    image: "/assets/img1 (4).jpg",
-    images: ["/assets/img1 (4).jpg", "/assets/img1 (1).jpg"],
-    description: "Classic pair of bangles with intricate carvings. Ideal for ethnic outfits.",
-    subtitle: "Traditional Heritage",
-    details: {
-      color: "Gold",
-      stone: "None",
-      type: "Ethnic Wear",
-      coating: "Antique Gold"
-    }
-  },
-  {
-    id: "5",
-    name: "Intricate Pendant",
-    category: "Pendants",
-    subcategory: "Fashion Pendants",
-    price: 150,
-    originalPrice: 165,
-    discount: "9%",
-    image: "/assets/img1 (5).jpg",
-    images: ["/assets/img1 (5).jpg", "/assets/img1 (2).jpg"],
-    description: "Delicately designed pendant with floral patterns. Lightweight and beautiful.",
-    subtitle: "Minimalist Charm",
-    details: {
-      color: "Gold",
-      stone: "Zircon",
-      type: "Casual Wear",
-      coating: "Smooth Finish"
-    }
-  }
-];
+
 
 import HeroCarousel from "@/components/home/HeroCarousel";
 import { useStore } from "@/components/providers/StoreContext";
 
 export default function Home() {
   const { search, setSearch, category, setCategory, subcategory } = useStore();
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    api.products()
+      // Fall back to the local catalogue when the API is empty or unreachable
+      .then((list) => { if (!cancelled) setProducts(list.length > 0 ? list : DUMMY_PRODUCTS); })
+      .catch(() => { if (!cancelled) setProducts(DUMMY_PRODUCTS); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
   // Remember which filter the detail view was opened under, so changing the
   // search or category naturally returns to the grid.
   const filterKey = `${category ?? ""}|${subcategory ?? ""}|${search}`;
@@ -163,7 +81,7 @@ export default function Home() {
             </button>
           </div>
 
-          {filtered && (
+          {filtered && !loading && (
             <p className="mb-5 text-sm text-[#0D182E]/60">
               {visibleProducts.length} {visibleProducts.length === 1 ? "result" : "results"}
               {category && <> in <strong className="text-[#0D182E]">{subcategory ? `${category} › ${subcategory}` : category}</strong></>}
@@ -171,7 +89,9 @@ export default function Home() {
             </p>
           )}
 
-          {visibleProducts.length > 0 ? (
+          {loading ? (
+            <p className="py-16 text-center text-[#0D182E]/60">Loading jewellery…</p>
+          ) : visibleProducts.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
               {visibleProducts.map((product) => (
                 <ProductCard
@@ -183,7 +103,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="py-16 text-center bg-white rounded-2xl border border-[#EFE9DA]">
-              <p className="font-serif text-xl text-[#0D182E] mb-2">No pieces found</p>
+              <p className="text-xl font-semibold text-[#0D182E] mb-2">No pieces found</p>
               <p className="text-sm text-[#0D182E]/60 mb-5">Try another search or browse a different collection.</p>
               <button
                 onClick={clearFilters}

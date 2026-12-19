@@ -36,9 +36,9 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
     return (
         <article
             onClick={() => onClick(product)}
-            className="bg-white p-3 rounded-2xl shadow-[0_4px_16px_rgba(13,24,46,0.06)] border border-[#EFE9DA] flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(13,24,46,0.12)]"
+            className="bg-white p-2.5 rounded-2xl shadow-[0_2px_10px_rgba(13,24,46,0.05)] border border-[rgba(13,24,46,0.06)] flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(13,24,46,0.12)]"
         >
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-[#F3EEE0]">
+            <div className="relative aspect-[5/4] rounded-[10px] overflow-hidden bg-[#F3EEE0]">
                 <Image
                     src={product.image}
                     alt={product.name}
@@ -75,15 +75,15 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
                 </button>
             </div>
 
-            <div className="flex flex-col flex-1 pt-3.5 px-1">
-                <p className="text-[11px] text-[#A67C22] font-medium uppercase tracking-[0.08em] mb-1">
+            <div className="flex flex-col flex-1 gap-1 pt-2.5 px-0.5">
+                <p className="text-[11px] text-[#A67C22] font-medium uppercase tracking-[0.08em]">
                     {product.category}
                 </p>
-                <h3 className="text-[15px] font-semibold text-[#0D182E] truncate mb-1.5">{product.name}</h3>
-                <p className="text-lg font-bold text-[#0D182E] mb-3.5">
+                <h3 className="text-[14px] leading-snug font-semibold text-[#0D182E] truncate">{product.name}</h3>
+                <p className="text-[15px] font-bold text-[#0D182E] mb-1.5">
                     ₹{product.price.toLocaleString("en-IN")}
                     {product.originalPrice && (
-                        <span className="ml-2 text-xs font-normal text-[#0D182E]/40 line-through">
+                        <span className="ml-2 text-[12px] font-normal text-[#0D182E]/40 line-through">
                             ₹{product.originalPrice.toLocaleString("en-IN")}
                         </span>
                     )}
@@ -93,7 +93,7 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
                         e.stopPropagation();
                         addToCart(product.id);
                     }}
-                    className="mt-auto w-full py-2.5 rounded-xl bg-[#0D182E] text-white text-sm font-medium border border-transparent hover:bg-[#1E365C] hover:border-[#D4AF37] active:scale-[0.98] transition-all cursor-pointer"
+                    className="mt-auto w-full h-9 rounded-lg bg-[#0D182E] text-white text-[13px] font-medium border border-transparent hover:bg-[#1E365C] hover:border-[#E0BA63] hover:shadow-[0_0_10px_rgba(224,186,99,0.35)] active:scale-[0.98] transition-all duration-200 cursor-pointer"
                 >
                     Add to Cart
                 </button>

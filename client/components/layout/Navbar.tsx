@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useCallback, useState } from "react";
 import { useStore } from "../providers/StoreContext";
+import LoginModal from "../auth/LoginModal";
 
 const iconProps = {
     fill: "none",
@@ -39,7 +41,9 @@ function SearchInput({ id }: { id: string }) {
 }
 
 export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
-    const { cartCount, wishlist, setCategory, setSearch } = useStore();
+    const { cartCount, wishlist, setCategory, setSearch, openCart } = useStore();
+    const [loginOpen, setLoginOpen] = useState(false);
+    const closeLogin = useCallback(() => setLoginOpen(false), []);
 
     return (
         <header
@@ -98,13 +102,13 @@ export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
                             </span>
                         )}
                     </button>
-                    <button aria-label="Account" className="hover:text-[#E0BA63] transition-colors cursor-pointer">
+                    <button onClick={() => setLoginOpen(true)} aria-label="Account" aria-haspopup="dialog" className="hover:text-[#E0BA63] transition-colors cursor-pointer">
                         <svg {...iconProps}>
                             <circle cx="12" cy="8" r="4" />
                             <path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6" />
                         </svg>
                     </button>
-                    <button aria-label={`Cart, ${cartCount} items`} className="relative hover:text-[#E0BA63] transition-colors cursor-pointer">
+                    <button onClick={openCart} aria-label={`Cart, ${cartCount} items`} className="relative hover:text-[#E0BA63] transition-colors cursor-pointer">
                         <svg {...iconProps}>
                             <path d="M2.5 3h2.6l2.2 11.2a1.6 1.6 0 001.6 1.3h8.6a1.6 1.6 0 001.6-1.2L20.8 7H6" />
                             <circle cx="9.5" cy="19.5" r="1.4" />
@@ -121,6 +125,7 @@ export default function Navbar({ onMenuClick }: { onMenuClick: () => void }) {
             <div className="md:hidden px-4 pb-3">
                 <SearchInput id="search-mobile" />
             </div>
+            {loginOpen && <LoginModal onClose={closeLogin} />}
         </header>
     );
 }

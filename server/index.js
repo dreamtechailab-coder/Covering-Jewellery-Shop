@@ -1,11 +1,16 @@
-require("dotenv").config();
+const config = require("./src/config");
 const app = require("./src/app");
+const prisma = require("./src/prisma");
 
-const PORT = process.env.PORT || 5000;
-
-// Start server
-app.listen(PORT, () => {
-    console.log(`✅ Server is running on port ${PORT}`);
-    console.log(`📋 API Base: http://localhost:${PORT}`);
-    console.log(`📋 Health check: http://localhost:${PORT}/health`);
+const server = app.listen(config.port, () => {
+    console.log(`Server running on port ${config.port} (${config.env})`);
+    console.log(`Health check: http://localhost:${config.port}/health`);
 });
+
+const shutdown = async () => {
+    server.close();
+    await prisma.$disconnect();
+    process.exit(0);
+};
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

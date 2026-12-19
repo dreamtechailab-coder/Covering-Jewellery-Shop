@@ -229,7 +229,7 @@ export default function HeroCarousel({ onShop }: { onShop: (category: string) =>
                                             {slide.tag}
                                         </p>
                                     )}
-                                    <h3 className={`font-serif font-bold leading-[1.15] text-[1.4rem] sm:text-[1.75rem] lg:text-[2.1rem] ${slide.titleClass}`}>
+                                    <h3 className={`font-bold tracking-[-0.02em] leading-[1.2] text-[1.4rem] sm:text-[1.75rem] lg:text-[2.1rem] ${slide.titleClass}`}>
                                         {slide.title}
                                     </h3>
                                     {slide.subtitle && (
